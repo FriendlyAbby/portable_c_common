@@ -25,8 +25,6 @@ extern void DynamicBuffer_AppendUnfixed(struct DynamicBuffer_t *buffer, void *el
 
 extern void DynamicBuffer_Append(struct DynamicBuffer_t *buffer, void *element);
 
-
-
 extern void *DynamicBuffer_GetByteIndex(struct DynamicBuffer_t *buffer, size_t bytes_index);
 
 extern void *DynamicBuffer_GetElementIndex(struct DynamicBuffer_t *buffer, size_t element_index);

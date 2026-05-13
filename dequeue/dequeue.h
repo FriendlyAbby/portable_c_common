@@ -2,27 +2,28 @@
 #ifndef DEQUEUE_H
 #define DEQUEUE_H
 
-typedef struct Dequeue_t Dequeue_t;
+struct Dequeue_t {
+    void *head;
+    void *tail;
+};
 
-void Dequeue_Reset(struct Dequeue_t *dequeue);
+extern void Dequeue_Reset(struct Dequeue_t *dequeue);
 
-struct DequeueNode_t *DequeueNode_MallocNode(void *stored);
+extern void Dequeue_PushBack(struct Dequeue_t *dequeue, void *data);
 
-void Dequeue_PushBack(struct Dequeue_t *dequeue, void *data);
+extern void Dequeue_PushFront(struct Dequeue_t *deqeue, void *data);
 
-void Dequeue_PushFront(struct Dequeue_t *deqeue, void *data);
+extern void *Dequeue_PeekFront(struct Dequeue_t *dequeue);
 
-void *Dequeue_PeekFront(struct Dequeue_t *dequeue);
+extern void *Dequeue_PeekBack(struct Dequeue_t *dequeue);
 
-void *Dequeue_PeekBack(struct Dequeue_t *dequeue);
+extern void *Dequeue_PopFront(struct Dequeue_t *dequeue);
 
-void *Dequeue_PopFront(struct Dequeue_t *dequeue);
+extern void *Dequeue_PopBack(struct Dequeue_t *dequeue);
 
-void *Dequeue_PopBack(struct Dequeue_t *dequeue);
+extern int Dequeue_IsEmpty(struct Dequeue_t *dequeue);
 
-int Dequeue_IsEmpty(struct Dequeue_t *dequeue);
-
-void Dequeue_Free(struct Dequeue_t *dequeue);
+extern void Dequeue_Free(struct Dequeue_t *dequeue);
 
 
 #endif

@@ -28,7 +28,7 @@ size_t DynamicBuffer_StoredBytesCount(struct DynamicBuffer_t *buffer) {
 }
 
 size_t DynamicBuffer_StoredElementCount(struct DynamicBuffer_t *buffer) {
-	return DynamicBuffer_StoredBytesCount(buffer) * buffer->type_size;
+	return DynamicBuffer_StoredBytesCount(buffer) / buffer->type_size;
 }
 
 int DynamicBuffer_Resize(struct DynamicBuffer_t *buffer, size_t size) {
