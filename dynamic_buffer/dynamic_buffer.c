@@ -23,16 +23,16 @@ void DynamicBuffer_Init(struct DynamicBuffer_t *buffer, size_t type_size) {
 	DynamicBuffer_InitWithCap(buffer, type_size, DEFAULT_INIT_CAP);
 }
 
-size_t DynamicBuffer_StoredBytesCount(struct DynamicBuffer_t *buffer) {
+size_t DynamicCopyWriteBuffer_StoredBytesCount(struct DynamicBuffer_t *buffer) {
 	return (unsigned int)(buffer->tail - buffer->head);
 }
 
-size_t DynamicBuffer_StoredElementCount(struct DynamicBuffer_t *buffer) {
-	return DynamicBuffer_StoredBytesCount(buffer) / buffer->type_size;
+size_t DynamicCopyWriteBuffer_StoredElementCount(struct DynamicBuffer_t *buffer) {
+	return DynamicCopyWriteBuffer_StoredBytesCount(buffer) / buffer->type_size;
 }
 
-int DynamicBuffer_Resize(struct DynamicBuffer_t *buffer, size_t size) {
-	size_t tail_offset = DynamicBuffer_StoredBytesCount(buffer);
+int DynamicCopyWriteBuffer_Resize(struct DynamicBuffer_t *buffer, size_t size) {
+	size_t tail_offset = DynamicCopyWriteBuffer_StoredBytesCount(buffer);
 	buffer->head = realloc(buffer->head, size);
 	if (!buffer->head) {
 		return 1;
@@ -46,8 +46,8 @@ void DynamicBuffer_AppendUnfixed(struct DynamicBuffer_t *buffer, void *element, 
 	char *input = (char*)element;
 	for(size_t i = 0; i < size_bytes; i++) {
 		*(buffer->tail++) = input[i];
-		if (DynamicBuffer_StoredBytesCount(buffer) >= buffer->max_capicity_bytes) {
-			DynamicBuffer_Resize(buffer, buffer->max_capicity_bytes * 2);
+		if (DynamicCopyWriteBuffer_StoredBytesCount(buffer) >= buffer->max_capicity_bytes) {
+			DynamicCopyWriteBuffer_Resize(buffer, buffer->max_capicity_bytes * 2);
 		}
 	}
 }
